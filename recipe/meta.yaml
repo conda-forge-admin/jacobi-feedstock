@@ -1,26 +1,28 @@
 {% set name = "jacobi" %}
-{% set version = "0.9.2" %}
+{% set version = "0.10.0" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/jacobi-{{ version }}.tar.gz
-  sha256: c11f481663246ef1c2da915b9f9ab4ef229051fb14e0afc232d4668301320828
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/jacobi-{{ version }}.tar.gz
+  sha256: 42216798a031a7bc9a30e866ffaddc4c99e7391cbb2be9da5c7a164674ef28cd
 
 build:
   noarch: python
   script: {{ PYTHON }} -m pip install . -vv
-  number: 1
+  number: 0
 
 requirements:
   host:
     - python {{ python_min }}
     - pip
+    - hatchling >=1.27
+    - hatch-vcs
   run:
     - python >={{ python_min }}
-    - numpy >=1.10
+    - numpy >=1.24
 
 test:
   imports:
@@ -32,8 +34,10 @@ test:
     - python {{ python_min }}
 
 about:
-  home: https://github.com/hdembinski/jacobi
-  summary: Compute numerical derivatives.
+  home: https://github.com/scikit-hep/jacobi
+  summary: Fast numerical derivatives and error propagation
+  dev_url: https://github.com/scikit-hep/jacobi
+  doc_url: https://scikit-hep.org/jacobi/
   license: MIT
   license_file: LICENSE
 
