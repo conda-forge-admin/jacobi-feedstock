@@ -3,11 +3,15 @@ About jacobi-feedstock
 
 Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/jacobi-feedstock/blob/main/LICENSE.txt)
 
-Home: https://github.com/hdembinski/jacobi
+Home: https://github.com/scikit-hep/jacobi
 
 Package license: MIT
 
-Summary: Compute numerical derivatives.
+Summary: Fast numerical derivatives and error propagation
+
+Development: https://github.com/scikit-hep/jacobi
+
+Documentation: https://scikit-hep.org/jacobi/
 
 Current build status
 ====================
@@ -189,5 +193,6 @@ Feedstock Maintainers
 
 * [@MialLewis](https://github.com/MialLewis/)
 * [@SilkeSchomann](https://github.com/SilkeSchomann/)
+* [@ikrommyd](https://github.com/ikrommyd/)
 * [@robertapplin](https://github.com/robertapplin/)
 
