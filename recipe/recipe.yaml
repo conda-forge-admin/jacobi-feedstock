@@ -1,0 +1,52 @@
+schema_version: 1
+
+context:
+  name: jacobi
+  version: "0.10.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/${{ name[0] }}/${{ name }}/jacobi-${{ version }}.tar.gz
+  sha256: 42216798a031a7bc9a30e866ffaddc4c99e7391cbb2be9da5c7a164674ef28cd
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling >=1.27
+    - hatch-vcs
+  run:
+    - python >=${{ python_min }}
+    - numpy >=1.24
+
+tests:
+  - python:
+      imports:
+        - jacobi
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  summary: Fast numerical derivatives and error propagation
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/scikit-hep/jacobi
+  repository: https://github.com/scikit-hep/jacobi
+  documentation: https://scikit-hep.org/jacobi/
+
+extra:
+  recipe-maintainers:
+    - ikrommyd
+    - MialLewis
+    - SilkeSchomann
+    - robertapplin
